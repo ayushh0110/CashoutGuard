@@ -1,0 +1,103 @@
+# Synthetic rewards / cashout-app population with planted fraud rings.
+#
+# Same seed -> identical data. Every account has a consistent timeline: signup
+# and signup bonus, earnings from play, referral bonuses, then cashouts that
+# never exceed the balance at the time.
+#
+# The data is built so the eval cannot be won by memorising one signal:
+#   * ring archetypes run from naive (shares everything) to stealth (fresh device,
+#     IP and wallet per account, near-normal earn rate). Stealth is meant to be
+#     mostly missed.
+#   * honest look-alikes share the same signals: households on one tablet (some
+#     paying out to one parent's wallet), office IPs, friends who refer each
+#     other, power users who earn and cash out fast, new users who take an
+#     onboarding offer and cash out within hours, and low-engagement users who
+#     take the signup bonus, play a little and cash out the minimum.
+
+seed: 7
+days: 120                  # signups spread across this window
+# Amounts are USD.
+min_cashout: 5.0           # app-wide minimum payout
+signup_bonus: 2.0
+referral_bonus: 3.0        # paid to the referrer ...
+referral_qualify: 3.0      # ... once the referred account has earned this from play
+
+legit:
+  honest: 8000
+  honest_earn_rate_per_day: [0.3, 2.5]    # earned from play per day
+  honest_cashout_drain: [0.8, 1.0]        # most people cash out (nearly) everything
+  quick_starters: 1400                    # onboarding offer on day 1, first payout within hours
+  quick_start_boost: [6.0, 16.0]          # earned in the first hours
+  low_engagement: 1400                    # grab the bonus, play a little, cash out the minimum
+  low_engagement_rate: [0.15, 0.7]
+  power_users: 240                        # high earners, fast cashouts
+  power_user_rate_mult: [4.0, 9.0]
+  households: 100
+  household_size: [2, 4]
+  household_shared_wallet_prob: 0.3       # siblings paying out to a parent's wallet
+  household_same_week_prob: 0.25          # siblings signing up the same few days
+  office_ips: 16
+  office_ip_users: [8, 16]
+  referral_pairs: 300                     # a friend refers a friend
+  referral_gap_days: [0.0, 20.0]
+
+ring_archetypes:
+  naive_shared:          # one device, one wallet, disposable emails, minutes apart
+    count: 20
+    size: [4, 7]
+    burst_hours: 3
+    share_device: 1.0
+    share_ip: 0.9
+    share_wallet: 1.0
+    referral_chain: 0.5     # prob. each member was referred by the previous one
+    earn_rate_mult: [0.3, 1.5]
+    disposable_email: 0.9
+    cashout_after_hours: [1, 24]
+  proxy_rotated:         # one device + wallet, a fresh residential proxy per account
+    count: 16
+    size: [3, 6]
+    burst_hours: 8
+    share_device: 0.9
+    share_ip: 0.0
+    share_wallet: 0.85
+    referral_chain: 0.3
+    earn_rate_mult: [0.5, 2.0]
+    disposable_email: 0.6
+    cashout_after_hours: [2, 48]
+  referral_farm:         # fresh device + IP each, chained referrals to farm bonuses
+    count: 16
+    size: [4, 8]
+    burst_hours: 24
+    share_device: 0.0
+    share_ip: 0.0
+    share_wallet: 0.5
+    referral_chain: 1.0
+    earn_rate_mult: [0.2, 0.8]
+    disposable_email: 0.5
+    cashout_after_hours: [6, 72]
+  fresh_device:          # fresh device + IP each; some payouts funnel to one wallet
+    count: 12
+    size: [3, 5]
+    burst_hours: 20
+    share_device: 0.0
+    share_ip: 0.0
+    share_wallet: 0.7
+    referral_chain: 0.0
+    earn_rate_mult: [1.0, 3.0]
+    disposable_email: 0.4
+    cashout_after_hours: [12, 96]
+    cashout_on_operator_device: 0.4   # signs up on fresh phones, cashes out from one
+  stealth:               # fresh everything, near-normal behaviour: meant to be missed
+    count: 8
+    size: [3, 4]
+    burst_hours: 72
+    share_device: 0.0
+    share_ip: 0.0
+    share_wallet: 0.2
+    referral_chain: 0.0
+    earn_rate_mult: [1.0, 2.0]
+    disposable_email: 0.1
+    cashout_after_hours: [48, 240]
+
+split:
+  test_fraction: 0.30     # share of rings (per archetype) and honest groups held out

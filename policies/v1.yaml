@@ -1,0 +1,44 @@
+# Live policy. Every decision is stamped with this version.
+#
+# The model's probability sets the baseline; rules can only escalate it.
+# Thresholds and rule conditions were chosen on the TRAIN split. The 14-day age
+# limit on the two group rules came from replaying v0 on train
+# (reports/replay_v0_vs_v1.md): without it, siblings on one tablet paying out to
+# a parent's account kept tripping them.
+version: v1
+description: Model thresholds plus three group rules, two of them limited to accounts under 14 days old.
+
+thresholds:
+  review_at: 0.70
+  block_at: 0.95
+
+rules:
+  - id: wallet_farm
+    description: Young accounts created together, cashing out to one destination.
+    when:
+      wallet_shared_count: {gte: 3}
+      signup_burst_count: {gte: 2}
+      account_age_hours: {lte: 336}
+    action: block
+
+  - id: linked_group_cashing_out
+    description: Young account in a linked group of 4+ where others already cashed out.
+    when:
+      linked_accounts: {gte: 3}
+      linked_cashouts: {gte: 2}
+      signup_burst_count: {gte: 1}
+      account_age_hours: {lte: 336}
+    action: review
+
+  - id: referral_burst
+    description: Referred 3+ accounts created within a day of it.
+    when:
+      referral_children: {gte: 3}
+      signup_burst_count: {gte: 2}
+    action: review
+
+# On a BLOCK (or a rejected review) inside a linked group, cancel the group's
+# approved payouts that are still waiting out the release delay.
+group_freeze:
+  enabled: true
+  payout_delay_hours: 24

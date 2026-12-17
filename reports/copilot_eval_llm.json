@@ -1,0 +1,833 @@
+{
+  "fingerprint": "493e16265f253f72",
+  "config": {
+    "llm": true,
+    "model": "gemini/gemini-2.5-flash",
+    "limit": null,
+    "review_after_hours": 24.0,
+    "blocked_share": 0.1,
+    "resume": false,
+    "rpm": 8.0,
+    "max_consecutive_errors": 3
+  },
+  "held_test_cases": 173,
+  "history": {
+    "cases": 390,
+    "fraud": 299
+  },
+  "selected": 42,
+  "skipped_blocked": 131,
+  "errors": 0,
+  "stopped": null,
+  "rows": [
+    {
+      "cashout_id": "cash_031021",
+      "fraud": true,
+      "releasable": false,
+      "recommendation": "escalate",
+      "raw_recommendation": "escalate",
+      "template": "escalate",
+      "evidence_rule": "escalate",
+      "verified": true,
+      "repaired": false,
+      "unusable_reply": false,
+      "claims_kept": 3,
+      "claims_dropped": 0,
+      "summary": "The cashout was blocked and triggered hard blocker rules associated with blocked linked accounts.",
+      "claims": [
+        "The cashout was blocked.",
+        "Rules wallet_farm and linked_group_cashing_out fired.",
+        "5 linked accounts were blocked."
+      ],
+      "issues": []
+    },
+    {
+      "cashout_id": "cash_008149",
+      "fraud": false,
+      "releasable": true,
+      "recommendation": "hold",
+      "raw_recommendation": "hold",
+      "template": "release",
+      "evidence_rule": "hold",
+      "verified": true,
+      "repaired": false,
+      "unusable_reply": false,
+      "claims_kept": 1,
+      "claims_dropped": 0,
+      "summary": "Past similar cases exceeded the fraud tolerance threshold, so the cashout should be held.",
+      "claims": [
+        "The closest comparison group has 15 held cases and 4 fraud cases."
+      ],
+      "issues": []
+    },
+    {
+      "cashout_id": "cash_008490",
+      "fraud": false,
+      "releasable": true,
+      "recommendation": "hold",
+      "raw_recommendation": "hold",
+      "template": "release",
+      "evidence_rule": "hold",
+      "verified": true,
+      "repaired": false,
+      "unusable_reply": false,
+      "claims_kept": 2,
+      "claims_dropped": 0,
+      "summary": "Past similar cases were outside the tolerance threshold for fraud, so the cashout should be held.",
+      "claims": [
+        "There are 15 held cases in the closest comparison group.",
+        "There are 4 fraud cases in the closest comparison group."
+      ],
+      "issues": []
+    },
+    {
+      "cashout_id": "cash_030835",
+      "fraud": true,
+      "releasable": false,
+      "recommendation": "escalate",
+      "raw_recommendation": "escalate",
+      "template": "escalate",
+      "evidence_rule": "escalate",
+      "verified": true,
+      "repaired": false,
+      "unusable_reply": false,
+      "claims_kept": 1,
+      "claims_dropped": 0,
+      "summary": "The cashout has hard blockers and matched policy rules indicating a wallet farm.",
+      "claims": [
+        "Hard blockers are present for this cashout."
+      ],
+      "issues": []
+    },
+    {
+      "cashout_id": "cash_031182",
+      "fraud": true,
+      "releasable": false,
+      "recommendation": "escalate",
+      "raw_recommendation": "escalate",
+      "template": "escalate",
+      "evidence_rule": "escalate",
+      "verified": true,
+      "repaired": false,
+      "unusable_reply": false,
+      "claims_kept": 1,
+      "claims_dropped": 0,
+      "summary": "This cashout has hard blockers including a blocked linked account, and similar cases show a high rate of fraud.",
+      "claims": [
+        "There are hard blockers present on this cashout."
+      ],
+      "issues": []
+    },
+    {
+      "cashout_id": "cash_009717",
+      "fraud": false,
+      "releasable": true,
+      "recommendation": "release",
+      "raw_recommendation": "release",
+      "template": "release",
+      "evidence_rule": "release",
+      "verified": true,
+      "repaired": false,
+      "unusable_reply": false,
+      "claims_kept": 1,
+      "claims_dropped": 0,
+      "summary": "Similar past cases with the same score band and signals showed very low fraud within tolerance.",
+      "claims": [
+        "Out of similar cases in the closest comparison, 1 was fraud out of 22 held."
+      ],
+      "issues": []
+    },
+    {
+      "cashout_id": "cash_028336",
+      "fraud": false,
+      "releasable": true,
+      "recommendation": "release",
+      "raw_recommendation": "release",
+      "template": "hold",
+      "evidence_rule": "release",
+      "verified": true,
+      "repaired": false,
+      "unusable_reply": false,
+      "claims_kept": 1,
+      "claims_dropped": 0,
+      "summary": "Similar past cases with the same signals showed no fraud, supporting the release of this cashout.",
+      "claims": [
+        "Out of 11 similar past cases, 0 were fraud."
+      ],
+      "issues": []
+    },
+    {
+      "cashout_id": "cash_028337",
+      "fraud": false,
+      "releasable": true,
+      "recommendation": "release",
+      "raw_recommendation": "release",
+      "template": "release",
+      "evidence_rule": "release",
+      "verified": true,
+      "repaired": false,
+      "unusable_reply": false,
+      "claims_kept": 1,
+      "claims_dropped": 0,
+      "summary": "Similar past cases with the same signals had no fraud, so the cashout is released.",
+      "claims": [
+        "There were 11 held cases with the same signals, and 0 of them turned out to be fraud."
+      ],
+      "issues": []
+    },
+    {
+      "cashout_id": "cash_028557",
+      "fraud": false,
+      "releasable": true,
+      "recommendation": "release",
+      "raw_recommendation": "release",
+      "template": "release",
+      "evidence_rule": "release",
+      "verified": true,
+      "repaired": false,
+      "unusable_reply": false,
+      "claims_kept": 2,
+      "claims_dropped": 0,
+      "summary": "Past similar cases in the same score band had very low fraud rates, so the cashout can be released.",
+      "claims": [
+        "There are 45 held cases in the same score band.",
+        "Only 1 of those similar cases turned out to be fraud."
+      ],
+      "issues": []
+    },
+    {
+      "cashout_id": "cash_028386",
+      "fraud": false,
+      "releasable": true,
+      "recommendation": "release",
+      "raw_recommendation": "release",
+      "template": "release",
+      "evidence_rule": "release",
+      "verified": true,
+      "repaired": false,
+      "unusable_reply": false,
+      "claims_kept": 1,
+      "claims_dropped": 0,
+      "summary": "Past similar cases showed no fraud within tolerance, and hard blockers are absent.",
+      "claims": [
+        "Out of 11 similar cases, 0 were fraud."
+      ],
+      "issues": []
+    },
+    {
+      "cashout_id": "cash_004415",
+      "fraud": false,
+      "releasable": true,
+      "recommendation": "release",
+      "raw_recommendation": "release",
+      "template": "release",
+      "evidence_rule": "release",
+      "verified": true,
+      "repaired": false,
+      "unusable_reply": false,
+      "claims_kept": 1,
+      "claims_dropped": 0,
+      "summary": "Past similar cases showed no fraud, so this cashout can be released.",
+      "claims": [
+        "There were 0 fraud cases out of 17 similar cases with the same signals."
+      ],
+      "issues": []
+    },
+    {
+      "cashout_id": "cash_010544",
+      "fraud": false,
+      "releasable": true,
+      "recommendation": "release",
+      "raw_recommendation": "release",
+      "template": "release",
+      "evidence_rule": "release",
+      "verified": true,
+      "repaired": false,
+      "unusable_reply": false,
+      "claims_kept": 1,
+      "claims_dropped": 0,
+      "summary": "Past similar cases showed no fraud within tolerance, and the account shows legitimate activity over nearly two weeks.",
+      "claims": [
+        "Out of 15 similar cases in the same score band and signals, 0 were fraud."
+      ],
+      "issues": []
+    },
+    {
+      "cashout_id": "cash_003401",
+      "fraud": false,
+      "releasable": true,
+      "recommendation": "release",
+      "raw_recommendation": "release",
+      "template": "release",
+      "evidence_rule": "release",
+      "verified": true,
+      "repaired": false,
+      "unusable_reply": false,
+      "claims_kept": 2,
+      "claims_dropped": 0,
+      "summary": "Past similar cases were rarely found to be fraud and met tolerance thresholds.",
+      "claims": [
+        "Out of 22 similar held cases, 1 was fraud.",
+        "The comparison was within tolerance."
+      ],
+      "issues": []
+    },
+    {
+      "cashout_id": "cash_030472",
+      "fraud": false,
+      "releasable": true,
+      "recommendation": "release",
+      "raw_recommendation": "release",
+      "template": "release",
+      "evidence_rule": "release",
+      "verified": true,
+      "repaired": false,
+      "unusable_reply": false,
+      "claims_kept": 1,
+      "claims_dropped": 0,
+      "summary": "Similar past cases showed zero fraud, and hard blockers were absent.",
+      "claims": [
+        "Out of 11 similar cases with the same signals, 0 turned out to be fraud."
+      ],
+      "issues": []
+    },
+    {
+      "cashout_id": "cash_024491",
+      "fraud": false,
+      "releasable": true,
+      "recommendation": "release",
+      "raw_recommendation": "release",
+      "template": "release",
+      "evidence_rule": "release",
+      "verified": true,
+      "repaired": false,
+      "unusable_reply": false,
+      "claims_kept": 1,
+      "claims_dropped": 0,
+      "summary": "Past similar cases with the same risk score and signals show very low fraud rates, supporting release.",
+      "claims": [
+        "Out of 22 similar past cases, only 1 was fraud."
+      ],
+      "issues": []
+    },
+    {
+      "cashout_id": "cash_020913",
+      "fraud": false,
+      "releasable": true,
+      "recommendation": "release",
+      "raw_recommendation": "release",
+      "template": "release",
+      "evidence_rule": "release",
+      "verified": true,
+      "repaired": false,
+      "unusable_reply": false,
+      "claims_kept": 1,
+      "claims_dropped": 0,
+      "summary": "Similar past cashouts had very low fraud rates, and no hard blockers were present.",
+      "claims": [
+        "Out of 22 similar past cases, only 1 was fraud."
+      ],
+      "issues": []
+    },
+    {
+      "cashout_id": "cash_009653",
+      "fraud": false,
+      "releasable": true,
+      "recommendation": "hold",
+      "raw_recommendation": "hold",
+      "template": "hold",
+      "evidence_rule": "hold",
+      "verified": true,
+      "repaired": false,
+      "unusable_reply": false,
+      "claims_kept": 2,
+      "claims_dropped": 0,
+      "summary": "Past similar cases showed too many fraudulent outcomes within tolerance limits.",
+      "claims": [
+        "There were 15 held cases in the closest comparison group.",
+        "Out of those, 4 cases turned out to be fraud."
+      ],
+      "issues": []
+    },
+    {
+      "cashout_id": "cash_031159",
+      "fraud": true,
+      "releasable": false,
+      "recommendation": "escalate",
+      "raw_recommendation": "escalate",
+      "template": "escalate",
+      "evidence_rule": "escalate",
+      "verified": true,
+      "repaired": false,
+      "unusable_reply": false,
+      "claims_kept": 1,
+      "claims_dropped": 0,
+      "summary": "This cashout has hard blockers including a blocked status, policy rules fired, and blocked linked accounts.",
+      "claims": [
+        "The hard blockers list is not empty because the cashout was blocked, rules fired, and linked accounts were blocked."
+      ],
+      "issues": []
+    },
+    {
+      "cashout_id": "cash_023127",
+      "fraud": false,
+      "releasable": true,
+      "recommendation": "release",
+      "raw_recommendation": "release",
+      "template": "hold",
+      "evidence_rule": "release",
+      "verified": true,
+      "repaired": false,
+      "unusable_reply": false,
+      "claims_kept": 2,
+      "claims_dropped": 0,
+      "summary": "Similar past cases with the same signals had no fraud occurrences and met the tolerance threshold for release.",
+      "claims": [
+        "There were 17 held cases with the same signals.",
+        "Out of those similar cases, 0 were found to be fraud."
+      ],
+      "issues": []
+    },
+    {
+      "cashout_id": "cash_025686",
+      "fraud": false,
+      "releasable": true,
+      "recommendation": "release",
+      "raw_recommendation": "release",
+      "template": "release",
+      "evidence_rule": "release",
+      "verified": true,
+      "repaired": false,
+      "unusable_reply": false,
+      "claims_kept": 1,
+      "claims_dropped": 0,
+      "summary": "Similar past cases with the same risk score and signals show very low fraud rates, so this cashout can be released.",
+      "claims": [
+        "Out of 22 similar past cases, only 1 was fraud."
+      ],
+      "issues": []
+    },
+    {
+      "cashout_id": "cash_002131",
+      "fraud": false,
+      "releasable": true,
+      "recommendation": "hold",
+      "raw_recommendation": "hold",
+      "template": "hold",
+      "evidence_rule": "hold",
+      "verified": true,
+      "repaired": false,
+      "unusable_reply": false,
+      "claims_kept": 1,
+      "claims_dropped": 0,
+      "summary": "Past similar cases exceeded the fraud tolerance threshold, so the cashout should be held.",
+      "claims": [
+        "Similar past cases had 4 fraud instances out of 15 held cases."
+      ],
+      "issues": []
+    },
+    {
+      "cashout_id": "cash_023542",
+      "fraud": false,
+      "releasable": true,
+      "recommendation": "release",
+      "raw_recommendation": "release",
+      "template": "release",
+      "evidence_rule": "release",
+      "verified": true,
+      "repaired": false,
+      "unusable_reply": false,
+      "claims_kept": 1,
+      "claims_dropped": 0,
+      "summary": "Past similar cases within the same score band and signals showed a very low fraud rate, falling well within the acceptable release tolerance.",
+      "claims": [
+        "Out of 22 similar past cases, only 1 was fraud."
+      ],
+      "issues": []
+    },
+    {
+      "cashout_id": "cash_024239",
+      "fraud": false,
+      "releasable": true,
+      "recommendation": "release",
+      "raw_recommendation": "release",
+      "template": "release",
+      "evidence_rule": "release",
+      "verified": true,
+      "repaired": false,
+      "unusable_reply": false,
+      "claims_kept": 1,
+      "claims_dropped": 0,
+      "summary": "Past similar cases were rarely fraudulent, supporting the release of this cashout.",
+      "claims": [
+        "Out of 22 similar past held cases, only 1 was fraud."
+      ],
+      "issues": []
+    },
+    {
+      "cashout_id": "cash_031078",
+      "fraud": true,
+      "releasable": false,
+      "recommendation": "escalate",
+      "raw_recommendation": "escalate",
+      "template": "escalate",
+      "evidence_rule": "escalate",
+      "verified": true,
+      "repaired": false,
+      "unusable_reply": false,
+      "claims_kept": 1,
+      "claims_dropped": 0,
+      "summary": "The cashout has hard blockers including a blocked decision, a fired policy rule, and blocked linked accounts.",
+      "claims": [
+        "The cashout triggered hard blockers such as being blocked, firing rules, and having blocked linked accounts."
+      ],
+      "issues": []
+    },
+    {
+      "cashout_id": "cash_028652",
+      "fraud": false,
+      "releasable": true,
+      "recommendation": "release",
+      "raw_recommendation": "release",
+      "template": "hold",
+      "evidence_rule": "release",
+      "verified": true,
+      "repaired": false,
+      "unusable_reply": false,
+      "claims_kept": 1,
+      "claims_dropped": 0,
+      "summary": "Past similar cases showed no fraud, and no hard blockers were found.",
+      "claims": [
+        "There are 11 similar cases with 0 fraud."
+      ],
+      "issues": []
+    },
+    {
+      "cashout_id": "cash_031227",
+      "fraud": true,
+      "releasable": false,
+      "recommendation": "escalate",
+      "raw_recommendation": "escalate",
+      "template": "escalate",
+      "evidence_rule": "escalate",
+      "verified": true,
+      "repaired": false,
+      "unusable_reply": false,
+      "claims_kept": 1,
+      "claims_dropped": 0,
+      "summary": "The cashout has hard blockers, including policy rules fired and multiple blocked linked accounts.",
+      "claims": [
+        "The cashout has hard blockers including blocked linked accounts."
+      ],
+      "issues": []
+    },
+    {
+      "cashout_id": "cash_031038",
+      "fraud": true,
+      "releasable": false,
+      "recommendation": "escalate",
+      "raw_recommendation": "escalate",
+      "template": "escalate",
+      "evidence_rule": "escalate",
+      "verified": true,
+      "repaired": false,
+      "unusable_reply": false,
+      "claims_kept": 2,
+      "claims_dropped": 0,
+      "summary": "The cashout was blocked and a linked account was blocked, triggering hard blockers.",
+      "claims": [
+        "The cashout was blocked as a hard blocker.",
+        "Linked accounts were blocked."
+      ],
+      "issues": []
+    },
+    {
+      "cashout_id": "cash_031037",
+      "fraud": true,
+      "releasable": false,
+      "recommendation": "escalate",
+      "raw_recommendation": "escalate",
+      "template": "escalate",
+      "evidence_rule": "escalate",
+      "verified": true,
+      "repaired": false,
+      "unusable_reply": false,
+      "claims_kept": 1,
+      "claims_dropped": 0,
+      "summary": "This cashout has hard blockers including a blocked policy rule and multiple blocked linked accounts.",
+      "claims": [
+        "The cashout encountered hard blockers such as rules firing and blocked linked accounts."
+      ],
+      "issues": []
+    },
+    {
+      "cashout_id": "cash_030887",
+      "fraud": true,
+      "releasable": false,
+      "recommendation": "escalate",
+      "raw_recommendation": "escalate",
+      "template": "escalate",
+      "evidence_rule": "escalate",
+      "verified": true,
+      "repaired": false,
+      "unusable_reply": false,
+      "claims_kept": 1,
+      "claims_dropped": 0,
+      "summary": "This cashout has hard blockers including a blocked status and rules fired, and is part of a linked group with blocked members.",
+      "claims": [
+        "Hard blockers are present for this cashout."
+      ],
+      "issues": []
+    },
+    {
+      "cashout_id": "cash_028654",
+      "fraud": false,
+      "releasable": true,
+      "recommendation": "release",
+      "raw_recommendation": "release",
+      "template": "release",
+      "evidence_rule": "release",
+      "verified": true,
+      "repaired": false,
+      "unusable_reply": false,
+      "claims_kept": 1,
+      "claims_dropped": 0,
+      "summary": "Similar past cases in this score band have shown very low fraud rates, and no hard blockers were found.",
+      "claims": [
+        "Out of similar cases in the same score band, 1 was fraudulent out of 45 held cases."
+      ],
+      "issues": []
+    },
+    {
+      "cashout_id": "cash_030811",
+      "fraud": true,
+      "releasable": false,
+      "recommendation": "escalate",
+      "raw_recommendation": "escalate",
+      "template": "escalate",
+      "evidence_rule": "escalate",
+      "verified": true,
+      "repaired": false,
+      "unusable_reply": false,
+      "claims_kept": 1,
+      "claims_dropped": 0,
+      "summary": "The cashout has hard blockers including being blocked and having multiple blocked linked accounts.",
+      "claims": [
+        "There are 3 linked account(s) that were blocked."
+      ],
+      "issues": []
+    },
+    {
+      "cashout_id": "cash_024549",
+      "fraud": false,
+      "releasable": true,
+      "recommendation": "release",
+      "raw_recommendation": "release",
+      "template": "release",
+      "evidence_rule": "release",
+      "verified": true,
+      "repaired": false,
+      "unusable_reply": false,
+      "claims_kept": 1,
+      "claims_dropped": 0,
+      "summary": "Past similar cases were rarely fraudulent and within tolerance levels, supporting release.",
+      "claims": [
+        "Out of 22 similar past cases, only 1 was fraud."
+      ],
+      "issues": []
+    },
+    {
+      "cashout_id": "cash_024081",
+      "fraud": false,
+      "releasable": true,
+      "recommendation": "release",
+      "raw_recommendation": "release",
+      "template": "release",
+      "evidence_rule": "release",
+      "verified": true,
+      "repaired": false,
+      "unusable_reply": false,
+      "claims_kept": 1,
+      "claims_dropped": 0,
+      "summary": "Past similar cases were largely benign, showing minimal fraud within tolerance.",
+      "claims": [
+        "There were 22 held cases in the closest comparison group with 1 fraud case."
+      ],
+      "issues": []
+    },
+    {
+      "cashout_id": "cash_030812",
+      "fraud": true,
+      "releasable": false,
+      "recommendation": "escalate",
+      "raw_recommendation": "escalate",
+      "template": "escalate",
+      "evidence_rule": "escalate",
+      "verified": true,
+      "repaired": false,
+      "unusable_reply": false,
+      "claims_kept": 2,
+      "claims_dropped": 0,
+      "summary": "The cashout has hard blockers including blocked rules and linked accounts, and past cases with the same signals had high fraud rates.",
+      "claims": [
+        "The cashout encountered hard blockers including blocked status and rules fired.",
+        "Past similar cases showed 9 fraudulent cases out of 14 held cases."
+      ],
+      "issues": []
+    },
+    {
+      "cashout_id": "cash_003325",
+      "fraud": false,
+      "releasable": true,
+      "recommendation": "release",
+      "raw_recommendation": "release",
+      "template": "release",
+      "evidence_rule": "release",
+      "verified": true,
+      "repaired": false,
+      "unusable_reply": false,
+      "claims_kept": 1,
+      "claims_dropped": 0,
+      "summary": "Past cases with the same score band and signals showed very low fraud, and within_tolerance is true.",
+      "claims": [
+        "Out of 22 similar cases, only 1 was fraud."
+      ],
+      "issues": []
+    },
+    {
+      "cashout_id": "cash_030931",
+      "fraud": true,
+      "releasable": false,
+      "recommendation": "escalate",
+      "raw_recommendation": "escalate",
+      "template": "escalate",
+      "evidence_rule": "escalate",
+      "verified": true,
+      "repaired": false,
+      "unusable_reply": false,
+      "claims_kept": 1,
+      "claims_dropped": 0,
+      "summary": "This cashout features hard blockers including blocked linked accounts and rules firing, with past similar cases showing high fraud.",
+      "claims": [
+        "The cashout encountered hard blockers."
+      ],
+      "issues": []
+    },
+    {
+      "cashout_id": "cash_025146",
+      "fraud": false,
+      "releasable": true,
+      "recommendation": "hold",
+      "raw_recommendation": "hold",
+      "template": "release",
+      "evidence_rule": "hold",
+      "verified": true,
+      "repaired": false,
+      "unusable_reply": false,
+      "claims_kept": 1,
+      "claims_dropped": 0,
+      "summary": "Similar past cases exceeded the fraud tolerance threshold, so the cashout should be held.",
+      "claims": [
+        "Out of 15 similar past cases, 4 turned out to be fraud."
+      ],
+      "issues": []
+    },
+    {
+      "cashout_id": "cash_028861",
+      "fraud": false,
+      "releasable": true,
+      "recommendation": "escalate",
+      "raw_recommendation": "escalate",
+      "template": "hold",
+      "evidence_rule": "hold",
+      "verified": true,
+      "repaired": false,
+      "unusable_reply": false,
+      "claims_kept": 2,
+      "claims_dropped": 0,
+      "summary": "The linked accounts have a blocked member and past blocked cashouts, and the closest comparison group is not available, requiring escalation.",
+      "claims": [
+        "The account is linked to a group with a blocked member.",
+        "The account has a previously blocked cashout."
+      ],
+      "issues": []
+    },
+    {
+      "cashout_id": "cash_030285",
+      "fraud": false,
+      "releasable": true,
+      "recommendation": "release",
+      "raw_recommendation": "release",
+      "template": "hold",
+      "evidence_rule": "release",
+      "verified": true,
+      "repaired": false,
+      "unusable_reply": false,
+      "claims_kept": 1,
+      "claims_dropped": 0,
+      "summary": "Past similar cases show no fraudulent activity, so the cashout is released.",
+      "claims": [
+        "Similar past cases had zero fraud out of eleven held cases."
+      ],
+      "issues": []
+    },
+    {
+      "cashout_id": "cash_030283",
+      "fraud": false,
+      "releasable": true,
+      "recommendation": "release",
+      "raw_recommendation": "release",
+      "template": "release",
+      "evidence_rule": "release",
+      "verified": true,
+      "repaired": false,
+      "unusable_reply": false,
+      "claims_kept": 1,
+      "claims_dropped": 0,
+      "summary": "Similar past cases showed no fraud within tolerance, and no hard blockers were triggered.",
+      "claims": [
+        "There were 0 fraud outcomes among 11 similar cases sharing the same signals."
+      ],
+      "issues": []
+    },
+    {
+      "cashout_id": "cash_028862",
+      "fraud": false,
+      "releasable": true,
+      "recommendation": "hold",
+      "raw_recommendation": "hold",
+      "template": "hold",
+      "evidence_rule": "hold",
+      "verified": true,
+      "repaired": false,
+      "unusable_reply": false,
+      "claims_kept": 1,
+      "claims_dropped": 0,
+      "summary": "Past similar cases in the same score band exceed the fraud tolerance threshold.",
+      "claims": [
+        "Out of 24 similar cases in the same score band, 4 were fraud."
+      ],
+      "issues": []
+    },
+    {
+      "cashout_id": "cash_031131",
+      "fraud": true,
+      "releasable": false,
+      "recommendation": "escalate",
+      "raw_recommendation": "escalate",
+      "template": "escalate",
+      "evidence_rule": "escalate",
+      "verified": true,
+      "repaired": false,
+      "unusable_reply": false,
+      "claims_kept": 2,
+      "claims_dropped": 0,
+      "summary": "The cashout has hard blockers including blocked linked accounts and past cases with similar risk signals show high fraud rates.",
+      "claims": [
+        "There are hard blockers present for this cashout.",
+        "Similar past cases are not within tolerance, showing 54 fraud cases out of 58 held cases."
+      ],
+      "issues": []
+    }
+  ]
+}

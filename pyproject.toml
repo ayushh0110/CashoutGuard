@@ -1,0 +1,66 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cashout-guard"
+version = "0.2.0"
+description = "Cashout risk checks for rewards apps: point-in-time features, ring linking, replayable policies, review copilot."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Ayush Shekhar" }]
+keywords = ["fraud", "payouts", "risk", "replay", "evaluation", "agents", "mcp"]
+
+dependencies = [
+    "pydantic>=2.7,<3",
+    "pyyaml>=6.0,<7",
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "scikit-learn>=1.4",
+]
+
+[project.optional-dependencies]
+serve = [
+    "fastapi>=0.115",
+    "uvicorn>=0.29",
+    "mcp>=1.20,<2",
+]
+llm = ["litellm>=1.40"]
+dev = [
+    "pytest>=8",
+    "httpx>=0.27",
+    "mypy>=1.9",
+    "ruff>=0.4",
+]
+
+[project.scripts]
+cashout-generate = "cashout_guard.generator.synthetic:main"
+cashout-eval = "cashout_guard.eval.run_eval:main"
+cashout-replay = "cashout_guard.replay.diff:main"
+cashout-copilot-eval = "cashout_guard.copilot.evaluate:main"
+cashout-api = "cashout_guard.api.app:main"
+cashout-mcp = "cashout_guard.mcp_server.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/cashout_guard"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = ["ignore:Using `httpx` with `starlette.testclient`"]
+
+[tool.ruff]
+line-length = 110
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["UP042"]  # str-valued enums serialise cleanly in pydantic / JSON
+
+[tool.mypy]
+python_version = "3.11"
+packages = ["cashout_guard"]
+mypy_path = "src"
+ignore_missing_imports = true

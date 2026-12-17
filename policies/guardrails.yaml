@@ -1,0 +1,13 @@
+# Checks a candidate policy must pass in replay before it can ship.
+#
+# "Segments" are groups of known-good users. Here they come from the synthetic
+# labels; in production they would come from resolved reviews and a golden set
+# of verified accounts (households, offices, long-tenured users).
+max_legit_held_rate: 0.02        # at most 2% of legit cashouts delayed
+max_legit_block_rate: 0.002      # at most 0.2% of legit cashouts blocked
+max_legit_cancel_rate: 0.002     # at most 0.2% of legit payouts cancelled by a group freeze
+max_segment_held_rate: 0.05      # no single legit segment delayed more than 5%
+max_segment_block_rate: 0.01     # no single legit segment blocked more than 1%
+no_fraud_regression: true        # candidate must hold at least as much fraud
+max_reviews_per_1k: 25           # review team capacity
+max_p95_latency_ms: 10.0

@@ -1,0 +1,475 @@
+{
+  "dataset": {
+    "accounts": 12508,
+    "events": 277180,
+    "cashouts": 31273,
+    "test_cashouts": 9552,
+    "test_fraud_cashouts": 146,
+    "test_rings": 22
+  },
+  "policy": "v1",
+  "model": {
+    "pr_auc": 0.9468,
+    "roc_auc": 0.9946,
+    "base_rate": 0.0153
+  },
+  "operating_point": {
+    "cashouts": 9552,
+    "fraud": {
+      "cashouts": 146,
+      "approve_rate": 0.0753,
+      "review_rate": 0.0137,
+      "block_rate": 0.911,
+      "held_rate": 0.9247,
+      "cancelled_rate": 0.0068,
+      "stopped_rate": 0.9315,
+      "amount": 1145.8,
+      "amount_held": 986.87,
+      "amount_blocked": 971.59,
+      "amount_cancelled": 20.61,
+      "amount_paid_out": 138.32
+    },
+    "legit": {
+      "cashouts": 9406,
+      "approve_rate": 0.996,
+      "review_rate": 0.0037,
+      "block_rate": 0.0003,
+      "held_rate": 0.004,
+      "cancelled_rate": 0.0,
+      "stopped_rate": 0.004,
+      "amount": 167385.64,
+      "amount_held": 382.88,
+      "amount_blocked": 18.38,
+      "amount_cancelled": 0.0,
+      "amount_paid_out": 167002.76
+    },
+    "reviews_per_1k": 3.87,
+    "blocks_per_1k": 14.24,
+    "by_archetype": {
+      "fresh_device": {
+        "cashouts": 20,
+        "approve_rate": 0.15,
+        "review_rate": 0.05,
+        "block_rate": 0.8,
+        "held_rate": 0.85,
+        "cancelled_rate": 0.05,
+        "stopped_rate": 0.9,
+        "amount": 260.74,
+        "amount_held": 201.54,
+        "amount_blocked": 192.33,
+        "amount_cancelled": 20.61,
+        "amount_paid_out": 38.59
+      },
+      "honest": {
+        "cashouts": 5576,
+        "approve_rate": 0.9984,
+        "review_rate": 0.0016,
+        "block_rate": 0.0,
+        "held_rate": 0.0016,
+        "cancelled_rate": 0.0,
+        "stopped_rate": 0.0016,
+        "amount": 98024.45,
+        "amount_held": 69.67,
+        "amount_blocked": 0.0,
+        "amount_cancelled": 0.0,
+        "amount_paid_out": 97954.78
+      },
+      "household": {
+        "cashouts": 289,
+        "approve_rate": 0.9446,
+        "review_rate": 0.0484,
+        "block_rate": 0.0069,
+        "held_rate": 0.0554,
+        "cancelled_rate": 0.0,
+        "stopped_rate": 0.0554,
+        "amount": 5101.83,
+        "amount_held": 221.03,
+        "amount_blocked": 13.64,
+        "amount_cancelled": 0.0,
+        "amount_paid_out": 4880.8
+      },
+      "low_engagement": {
+        "cashouts": 896,
+        "approve_rate": 0.9911,
+        "review_rate": 0.0089,
+        "block_rate": 0.0,
+        "held_rate": 0.0089,
+        "cancelled_rate": 0.0,
+        "stopped_rate": 0.0089,
+        "amount": 5834.46,
+        "amount_held": 45.41,
+        "amount_blocked": 0.0,
+        "amount_cancelled": 0.0,
+        "amount_paid_out": 5789.05
+      },
+      "naive_shared": {
+        "cashouts": 51,
+        "approve_rate": 0.0,
+        "review_rate": 0.0,
+        "block_rate": 1.0,
+        "held_rate": 1.0,
+        "cancelled_rate": 0.0,
+        "stopped_rate": 1.0,
+        "amount": 324.68,
+        "amount_held": 324.68,
+        "amount_blocked": 324.68,
+        "amount_cancelled": 0.0,
+        "amount_paid_out": 0.0
+      },
+      "office_ip": {
+        "cashouts": 165,
+        "approve_rate": 1.0,
+        "review_rate": 0.0,
+        "block_rate": 0.0,
+        "held_rate": 0.0,
+        "cancelled_rate": 0.0,
+        "stopped_rate": 0.0,
+        "amount": 3399.21,
+        "amount_held": 0.0,
+        "amount_blocked": 0.0,
+        "amount_cancelled": 0.0,
+        "amount_paid_out": 3399.21
+      },
+      "power_user": {
+        "cashouts": 760,
+        "approve_rate": 1.0,
+        "review_rate": 0.0,
+        "block_rate": 0.0,
+        "held_rate": 0.0,
+        "cancelled_rate": 0.0,
+        "stopped_rate": 0.0,
+        "amount": 26683.94,
+        "amount_held": 0.0,
+        "amount_blocked": 0.0,
+        "amount_cancelled": 0.0,
+        "amount_paid_out": 26683.94
+      },
+      "proxy_rotated": {
+        "cashouts": 34,
+        "approve_rate": 0.0,
+        "review_rate": 0.0,
+        "block_rate": 1.0,
+        "held_rate": 1.0,
+        "cancelled_rate": 0.0,
+        "stopped_rate": 1.0,
+        "amount": 269.81,
+        "amount_held": 269.81,
+        "amount_blocked": 269.81,
+        "amount_cancelled": 0.0,
+        "amount_paid_out": 0.0
+      },
+      "quick_starter": {
+        "cashouts": 1312,
+        "approve_rate": 0.9992,
+        "review_rate": 0.0008,
+        "block_rate": 0.0,
+        "held_rate": 0.0008,
+        "cancelled_rate": 0.0,
+        "stopped_rate": 0.0008,
+        "amount": 21510.49,
+        "amount_held": 6.69,
+        "amount_blocked": 0.0,
+        "amount_cancelled": 0.0,
+        "amount_paid_out": 21503.8
+      },
+      "referral_farm": {
+        "cashouts": 33,
+        "approve_rate": 0.0,
+        "review_rate": 0.0303,
+        "block_rate": 0.9697,
+        "held_rate": 1.0,
+        "cancelled_rate": 0.0,
+        "stopped_rate": 1.0,
+        "amount": 190.84,
+        "amount_held": 190.84,
+        "amount_blocked": 184.77,
+        "amount_cancelled": 0.0,
+        "amount_paid_out": 0.0
+      },
+      "referral_pair": {
+        "cashouts": 408,
+        "approve_rate": 0.9902,
+        "review_rate": 0.0074,
+        "block_rate": 0.0025,
+        "held_rate": 0.0098,
+        "cancelled_rate": 0.0,
+        "stopped_rate": 0.0098,
+        "amount": 6831.26,
+        "amount_held": 40.08,
+        "amount_blocked": 4.74,
+        "amount_cancelled": 0.0,
+        "amount_paid_out": 6791.18
+      },
+      "stealth": {
+        "cashouts": 8,
+        "approve_rate": 1.0,
+        "review_rate": 0.0,
+        "block_rate": 0.0,
+        "held_rate": 0.0,
+        "cancelled_rate": 0.0,
+        "stopped_rate": 0.0,
+        "amount": 99.73,
+        "amount_held": 0.0,
+        "amount_blocked": 0.0,
+        "amount_cancelled": 0.0,
+        "amount_paid_out": 99.73
+      }
+    }
+  },
+  "fraud_held_ci90": [
+    0.8409,
+    0.9811
+  ],
+  "fraud_stopped_ci90": [
+    0.8507,
+    0.9874
+  ],
+  "rings_stopped": {
+    "stopped": 20,
+    "test_rings": 22
+  },
+  "freeze_alerts": 2,
+  "rings": {
+    "planted_rings": 22,
+    "rings_found": 21,
+    "ring_recall": 0.9545,
+    "linked_groups": 58,
+    "linked_groups_mostly_fraud": 21,
+    "ring_precision": 0.3621,
+    "legit_linked_groups_by_kind": {
+      "household": 19,
+      "referral_pair": 18
+    },
+    "by_archetype": {
+      "fresh_device": {
+        "found": 4,
+        "planted": 4
+      },
+      "naive_shared": {
+        "found": 6,
+        "planted": 6
+      },
+      "proxy_rotated": {
+        "found": 5,
+        "planted": 5
+      },
+      "referral_farm": {
+        "found": 5,
+        "planted": 5
+      },
+      "stealth": {
+        "found": 1,
+        "planted": 2
+      }
+    },
+    "missed": [
+      {
+        "ring_id": "ring_070_stealth",
+        "archetype": "stealth",
+        "size": 4,
+        "largest_linked_share": "0/4"
+      }
+    ]
+  },
+  "unseen_attacks": {
+    "naive_shared": {
+      "cashouts": 51,
+      "held_seen": 1.0,
+      "held_unseen": 1.0,
+      "held_rules_only": 0.7647
+    },
+    "proxy_rotated": {
+      "cashouts": 34,
+      "held_seen": 1.0,
+      "held_unseen": 1.0,
+      "held_rules_only": 0.6176
+    },
+    "referral_farm": {
+      "cashouts": 33,
+      "held_seen": 1.0,
+      "held_unseen": 1.0,
+      "held_rules_only": 0.697
+    },
+    "fresh_device": {
+      "cashouts": 20,
+      "held_seen": 0.85,
+      "held_unseen": 0.7,
+      "held_rules_only": 0.35
+    },
+    "stealth": {
+      "cashouts": 8,
+      "held_seen": 0.0,
+      "held_unseen": 0.0,
+      "held_rules_only": 0.0
+    }
+  },
+  "latency": {
+    "p50_ms": 0.16,
+    "p95_ms": 0.277,
+    "p99_ms": 0.404
+  },
+  "machine": "Linux x86_64, Python 3.12.3",
+  "top_legit_held": [
+    {
+      "cashout_id": "cash_029585",
+      "segment": "referral_pair",
+      "decision": "block",
+      "probability": 0.987596,
+      "rules": [],
+      "reasons": [
+        "0 earn events (typical: 11)",
+        "1 linked account with almost no real play (typical: 0)",
+        "1 linked account created within 24h of it (typical: 0)"
+      ]
+    },
+    {
+      "cashout_id": "cash_028760",
+      "segment": "household",
+      "decision": "block",
+      "probability": 0.957621,
+      "rules": [],
+      "reasons": [
+        "3 linked accounts with almost no real play (typical: 0)",
+        "2 earn events (typical: 11)",
+        "3 linked accounts created within 24h of it (typical: 0)"
+      ]
+    },
+    {
+      "cashout_id": "cash_028860",
+      "segment": "household",
+      "decision": "block",
+      "probability": 0.953213,
+      "rules": [],
+      "reasons": [
+        "3 linked accounts with almost no real play (typical: 0)",
+        "2 earn events (typical: 11)",
+        "1 linked account created within 24h of it (typical: 0)"
+      ]
+    },
+    {
+      "cashout_id": "cash_028861",
+      "segment": "household",
+      "decision": "review",
+      "probability": 0.920439,
+      "rules": [],
+      "reasons": [
+        "2 linked accounts with almost no real play (typical: 0)",
+        "payout destination used by 2 other accounts (typical: 0)",
+        "linked accounts already cashed out 3 times (typical: 0)"
+      ]
+    },
+    {
+      "cashout_id": "cash_028336",
+      "segment": "household",
+      "decision": "review",
+      "probability": 0.918877,
+      "rules": [],
+      "reasons": [
+        "2 earn events (typical: 11)",
+        "2 linked accounts with almost no real play (typical: 0)",
+        "1 linked account created within 24h of it (typical: 0)"
+      ]
+    },
+    {
+      "cashout_id": "cash_030285",
+      "segment": "referral_pair",
+      "decision": "review",
+      "probability": 0.917074,
+      "rules": [],
+      "reasons": [
+        "1 earn event (typical: 11)",
+        "1 linked account with almost no real play (typical: 0)",
+        "1 linked account created within 24h of it (typical: 0)"
+      ]
+    }
+  ],
+  "fraud_missed": [
+    {
+      "cashout_id": "cash_031264",
+      "segment": "stealth",
+      "decision": "approve",
+      "probability": 0.244563,
+      "rules": [],
+      "reasons": []
+    },
+    {
+      "cashout_id": "cash_031265",
+      "segment": "stealth",
+      "decision": "approve",
+      "probability": 0.344463,
+      "rules": [],
+      "reasons": []
+    },
+    {
+      "cashout_id": "cash_031263",
+      "segment": "stealth",
+      "decision": "approve",
+      "probability": 0.18317,
+      "rules": [],
+      "reasons": []
+    },
+    {
+      "cashout_id": "cash_031266",
+      "segment": "stealth",
+      "decision": "approve",
+      "probability": 0.262022,
+      "rules": [],
+      "reasons": []
+    },
+    {
+      "cashout_id": "cash_031248",
+      "segment": "stealth",
+      "decision": "approve",
+      "probability": 0.460227,
+      "rules": [],
+      "reasons": []
+    },
+    {
+      "cashout_id": "cash_031249",
+      "segment": "stealth",
+      "decision": "approve",
+      "probability": 0.548297,
+      "rules": [],
+      "reasons": []
+    },
+    {
+      "cashout_id": "cash_031246",
+      "segment": "stealth",
+      "decision": "approve",
+      "probability": 0.441833,
+      "rules": [],
+      "reasons": []
+    },
+    {
+      "cashout_id": "cash_031247",
+      "segment": "stealth",
+      "decision": "approve",
+      "probability": 0.148809,
+      "rules": [],
+      "reasons": []
+    }
+  ],
+  "fraud_missed_by_segment": {
+    "stealth": 8,
+    "fresh_device": 2
+  },
+  "coefficients": {
+    "num_earn_events": -1.44,
+    "drain_ratio": 0.352,
+    "linked_low_play": 0.334,
+    "disposable_email": 0.331,
+    "earn_velocity_per_day": -0.304,
+    "account_age_hours": -0.304,
+    "new_device_at_cashout": 0.229,
+    "wallet_shared_count": 0.218,
+    "signup_burst_count": 0.179,
+    "linked_cashouts": 0.156,
+    "earned_organic": -0.139,
+    "prior_cashouts": 0.128,
+    "linked_accounts": 0.066,
+    "referral_children": 0.021,
+    "bonus_share": 0.0,
+    "device_shared_count": 0.0,
+    "ip_shared_count": 0.0
+  }
+}

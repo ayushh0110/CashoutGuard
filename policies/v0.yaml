@@ -1,0 +1,36 @@
+# Earlier policy, kept to show where v1 came from. Not live.
+version: v0
+description: v1 without the account-age limit on the group rules.
+
+thresholds:
+  review_at: 0.70
+  block_at: 0.95
+
+rules:
+  - id: wallet_farm
+    description: Accounts created together, cashing out to one destination.
+    when:
+      wallet_shared_count: {gte: 3}
+      signup_burst_count: {gte: 2}
+    action: block
+
+  - id: linked_group_cashing_out
+    description: Account in a linked group of 4+ where others already cashed out.
+    when:
+      linked_accounts: {gte: 3}
+      linked_cashouts: {gte: 2}
+      signup_burst_count: {gte: 1}
+    action: review
+
+  - id: referral_burst
+    description: Referred 3+ accounts created within a day of it.
+    when:
+      referral_children: {gte: 3}
+      signup_burst_count: {gte: 2}
+    action: review
+
+# On a BLOCK (or a rejected review) inside a linked group, cancel the group's
+# approved payouts that are still waiting out the release delay.
+group_freeze:
+  enabled: true
+  payout_delay_hours: 24
